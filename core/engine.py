@@ -2,19 +2,25 @@ from scapy.all import rdpcap
 from scapy.all import PacketList
 from pathlib import Path
 
-import reader
-
+import core.reader
+import datetime
 
 class PacketEngine:
-    def __init__(self):
+    def __init__(self, analyzers, mode):
+        
         # need to define what kinds of fields to expect
+        self.analyzers = analyzers # a lst of analyzer instances
+        self.mode = mode
+        
+        # internal fields
+        self.start_time = datetime.now() # datetime type
+        self.end_time = 0
+        
+    def analyze(path:str):
+        # calls reader which should automatically do type checking
         pass
 
-
-# store IP Addresses
-# class for each ip address and its protocols?
-
-def request_reader_mem():
+def request_reader_mem(path):
     pass
 
 def request_reader_stream():
@@ -26,6 +32,8 @@ def extract_fields(pkt: PacketList):
     pass
 
 
+def create_analyzers():
+    pass
 
 
 

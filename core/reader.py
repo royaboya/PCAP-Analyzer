@@ -1,11 +1,18 @@
 from pathlib import Path
 from scapy.plist import PacketList
+from scapy.packet import Packet
 from scapy.all import rdpcap
-from constants import SUPPORTED_PCAP_EXTENSIONS
+from scapy.utils import PcapReader
+
+from core.constants import SUPPORTED_PCAP_EXTENSIONS
+from collections.abc import Iterator
 
 
-def stream_pcap():
-    pass
+def stream_pcap(path: str) -> Iterator[Packet]:
+    p = validate_pcap_path(path)
+
+    with PcapReader(str(p)) as reader:
+        yield from reader
 
 def get_pcap_size(path: str) -> int:
     p = validate_pcap_path(path)
