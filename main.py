@@ -34,6 +34,13 @@ def build_parser():
         "--web", action="store_true", help="also run the web summary in the background"
     )
 
+    p.add_argument(
+        "--mode",
+        choices=["auto", "mem", "stream"],
+        default="auto",
+        help="Packet reading mode; default is auto",
+    )
+
     # python3 main.py analyze/cli [file] [--web]
     p = subparsers.add_parser(
         "analyze", aliases=["cli"], help="non-interactive analysis printed to stdout"
@@ -62,9 +69,11 @@ def build_parser():
 def main():
     args = build_parser().parse_args()
 
+    # pass engine into run_cmds
     packet_engine = PacketEngine(
-        (FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()), "MODE HERE"
+        ([]), args.mode
     )
+    #FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()
 
     # normalize the alias so alias check is the same
     if args.command == "cli":
@@ -73,17 +82,17 @@ def main():
     if args.command == "web":
         from web.app import run_server
 
-        run_server(file=args.file)
+        run_server(file=args.file, packet_engine=packet_engine)
 
     # cli/analyze
     elif args.command == "analyze":
         from cli.app import run_analyze
 
-        run_analyze(args.file)  # prints results to stdout
+        run_analyze(args.file, engine=packet_engine)  # prints results to stdout
         if args.web:
             from web.app import run_server
 
-            run_server(file=args.file)  # blocks so the server stays up
+            run_server(file=args.file, engine=packet_engine)  # blocks so the server stays up
 
     # cli interactive
     elif args.command == "interactive":
@@ -91,14 +100,14 @@ def main():
             start_web_background(args.file)
         from cli.app import run_cli
 
-        run_cli(file=args.file)
+        run_cli(file=args.file, engine=packet_engine)
 
     elif args.command == "gui":
         if args.web:
             start_web_background(args.file)
         from gui.app import run_gui
 
-        run_gui(file=args.file)
+        run_gui(file=args.file, engine=packet_engine)
 
 
 if __name__ == "__main__":
