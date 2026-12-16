@@ -3,6 +3,7 @@ from scapy.all import PacketList
 from pathlib import Path
 
 from core.reader import get_pcap_size, import_pcap_mem, stream_pcap
+from core.packetcontext import PacketContext
 from core.constants import DEFAULT_MAX_MEM_SIZE
 from datetime import datetime
 
@@ -17,6 +18,11 @@ class PacketEngine:
         self.start_time = datetime.now()  # datetime type
         self.end_time = 0
         self.pkt = None
+        
+        self.total_pkt_count = 0
+        self.total_bytes = 0
+        
+        self.summaries = []
 
     def read_packets(self, path: str):
         read_mode = self.mode
@@ -37,25 +43,25 @@ class PacketEngine:
 
     def analyze(self, path: str) -> None:
 
-        self.pkt = self.read_packets(path) # incorporate self.pkt checking?
-        # may need to remove this field and replace w a variable
         packets = self.read_packets(path)
-        
+                
         for packet in packets:
-            print(packet.summary())
-        
-        
+           
+            ctx = PacketContext(packet, len(packet), float(packet.time))
+            # count size + timestamp
+            
+            self.total_pkt_count += 1
+            self.total_bytes += ctx.size
+            
+            for analyzer in self.analyzers:
+                analyzer.process(ctx)
+            
         print(f"ANALYZE TERMINATED, TYPE: {type(self.pkt)}")
 
-
-
-def extract_fields(pkt: PacketList):
-    # returns list?
-    pass
-
-
-def create_analyzers():
-    pass
+    def retrieve_summary(self):
+        for analyzer in self.analyzers:
+            analyzer.summarize()
+        
 
 
 if __name__ == "__main__":

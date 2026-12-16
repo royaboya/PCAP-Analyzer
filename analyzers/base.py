@@ -2,6 +2,8 @@ from abc import ABC, abstractmethod
 from scapy.packet import Packet
 from typing import Any
 
+from core.packetcontext import PacketContext
+
 
 class BaseAnalyzer(ABC):
 
@@ -12,7 +14,7 @@ class BaseAnalyzer(ABC):
         pass
 
     @abstractmethod
-    def process(self, packet: Packet) -> None:
+    def process(self, packet: PacketContext) -> None:
         """Process an individual packet and update internal metrics."""
         pass
 

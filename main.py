@@ -71,9 +71,9 @@ def main():
 
     # pass engine into run_cmds
     packet_engine = PacketEngine(
-        ([]), args.mode
+        ([FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()]), args.mode
     )
-    #FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()
+    
 
     # normalize the alias so alias check is the same
     if args.command == "cli":

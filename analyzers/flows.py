@@ -2,4 +2,18 @@
 from analyzers.base import BaseAnalyzer
 
 class FlowAnalyzer(BaseAnalyzer):
-    pass
+    def __init__(self):
+        self.flow = "" # idk yet
+    
+    def name(self) -> str:
+        pass
+    
+    def process(self, packet):
+        pass
+    
+    def reset(self):
+        pass
+    
+    def summarize(self):
+        # probably would want dict for a standard format as opposed to other types & strings
+        pass

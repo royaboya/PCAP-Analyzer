@@ -1,8 +1,18 @@
-# keeps control and track of packet count, byte count, timestamps, etc
-# ip addr?
-
 from analyzers.base import BaseAnalyzer
 
-class StatsAnalyzer(BaseAnalyzer):
-    pass
 
+class StatsAnalyzer(BaseAnalyzer):
+    def __init__(self):
+        pass
+
+    def name(self) -> str:
+        pass
+
+    def process(self, packet) -> None:
+        pass
+
+    def reset(self) -> None:
+        pass
+
+    def summarize(self) -> dict:
+        pass
