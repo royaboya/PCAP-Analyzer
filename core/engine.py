@@ -42,13 +42,13 @@ class PacketEngine:
             raise ValueError(f"Invalid packet read mode: {read_mode}")
 
     def analyze(self, path: str) -> None:
+        self._reset_state()
 
         packets = self.read_packets(path)
                 
         for packet in packets:
            
             ctx = PacketContext(packet, len(packet), float(packet.time))
-            # count size + timestamp
             
             self.total_pkt_count += 1
             self.total_bytes += ctx.size
@@ -58,6 +58,14 @@ class PacketEngine:
             
         print(f"ANALYZE TERMINATED, TYPE: {type(self.pkt)}")
 
+    def _reset_state(self):
+        self.total_pkt_count = 0
+        self.total_bytes = 0
+        
+        for analyzer in self.analyzers:
+            analyzer.reset()
+        
+    
     def retrieve_summary(self):
         for analyzer in self.analyzers:
             analyzer.summarize()
