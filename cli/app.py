@@ -13,10 +13,15 @@ def display_welcome_banner(mode, path) -> None:
     print(f"Mode:     {mode.capitalize()}")
     
     print("\nGetting started:")
-    print("  load    Load a packet capture")
+    print("  load    Load a packet capture") # TODO POC
     print("  help    Display available commands")
     print("  exit    Exit PacketScope")
     print()
+    
+def display_help() -> None:
+    print("\nHELP MENU\n")
+    pass
+
 
 def get_prompt(path: str | None = None) -> str:
     #Return the CLI prompt based on the active capture.
@@ -70,7 +75,7 @@ def run_analyze(engine: PacketEngine) -> None:
 
 # Interactive CLI
 def run_cli_interactive(engine: PacketEngine) -> None:
-    display_welcome_banner(engine.current_mode, "")
+    display_welcome_banner(engine.current_mode, engine.current_active_path)
     ensure_results(engine)
 
     while True:

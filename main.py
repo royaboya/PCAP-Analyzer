@@ -73,11 +73,11 @@ def main():
         ([FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()]), args.mode
     )
     
-    #
+    # preanalyze if file is supplied upon program execution
     if args.file is not None:
         packet_engine.analyze(args.file)
 
-    # normalize the alias so alias check is the same
+    # normalize the alias (cli == analyze)
     if args.command == "cli":
         args.command = "analyze"
 

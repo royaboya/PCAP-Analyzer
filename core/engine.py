@@ -20,6 +20,9 @@ class PacketEngine:
         self.end_time = 0
         self.pkt = None
         self._has_results : bool = False
+
+        self._path = ""
+        self._curr_active_path = ""
         
         self.total_pkt_count : int = 0
         self.total_bytes = 0
@@ -56,7 +59,9 @@ class PacketEngine:
             
             for analyzer in self.analyzers:
                 analyzer.process(ctx)
-                
+
+        # set fields once we have confirmed that we have analyzed the path
+        self._curr_active_path = path
         self._has_results = True
 
     def _reset_state(self):
@@ -79,6 +84,15 @@ class PacketEngine:
     @property
     def current_mode(self) -> str:
         return self.mode
+    
+    @property
+    def current_active_path(self) -> str:
+        return self._curr_active_path
+    
+    @property
+    def current_path(self) -> str:
+        return self._path
+    
 
 if __name__ == "__main__":
     pass
