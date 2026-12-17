@@ -1,4 +1,4 @@
-PCAP Analyzer
+PCAP Analyzer (Packetscope)
 
 
 
@@ -19,3 +19,6 @@ main.py call
 - analyzers?
 - path
 engine.py 
+
+
+python3.10.exe .\main.py interactive ./example_pcaps/http_witp_jpegs.cap

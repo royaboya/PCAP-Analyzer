@@ -69,11 +69,13 @@ def build_parser():
 def main():
     args = build_parser().parse_args()
 
-    # pass engine into run_cmds
     packet_engine = PacketEngine(
         ([FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()]), args.mode
     )
     
+    #
+    if args.file is not None:
+        packet_engine.analyze(args.file)
 
     # normalize the alias so alias check is the same
     if args.command == "cli":
@@ -82,32 +84,32 @@ def main():
     if args.command == "web":
         from web.app import run_server
 
-        run_server(file=args.file, packet_engine=packet_engine)
+        run_server(packet_engine=packet_engine)
 
     # cli/analyze
     elif args.command == "analyze":
         from cli.app import run_analyze
 
-        run_analyze(args.file, engine=packet_engine)  # prints results to stdout
+        run_analyze(engine=packet_engine)  # prints results to stdout
         if args.web:
             from web.app import run_server
 
-            run_server(file=args.file, engine=packet_engine)  # blocks so the server stays up
+            run_server(engine=packet_engine)  # blocks so the server stays up
 
     # cli interactive
     elif args.command == "interactive":
         if args.web:
             start_web_background(args.file)
-        from cli.app import run_cli
+        from cli.app import run_cli_interactive
 
-        run_cli(file=args.file, engine=packet_engine)
+        run_cli_interactive(engine=packet_engine)
 
     elif args.command == "gui":
         if args.web:
             start_web_background(args.file)
         from gui.app import run_gui
 
-        run_gui(file=args.file, engine=packet_engine)
+        run_gui(engine=packet_engine)
 
 
 if __name__ == "__main__":

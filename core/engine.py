@@ -4,6 +4,7 @@ from pathlib import Path
 
 from core.reader import get_pcap_size, import_pcap_mem, stream_pcap
 from core.packetcontext import PacketContext
+from analyzers.base import BaseAnalyzer
 from core.constants import DEFAULT_MAX_MEM_SIZE
 from datetime import datetime
 
@@ -11,15 +12,16 @@ from datetime import datetime
 class PacketEngine:
     def __init__(self, analyzers, mode):
 
-        self.analyzers = analyzers  # a lst of analyzer instances
-        self.mode = mode  # TODO: add mode type & string checking
+        self.analyzers : list[BaseAnalyzer] = analyzers  
+        self.mode : str = mode  # TODO: add mode type & string checking
 
-        # internal fields
-        self.start_time = datetime.now()  # datetime type
+        # internal fields, TODO: add _ annotation
+        self.start_time = datetime.now()
         self.end_time = 0
         self.pkt = None
+        self._has_results : bool = False
         
-        self.total_pkt_count = 0
+        self.total_pkt_count : int = 0
         self.total_bytes = 0
         
         self.summaries = []
@@ -44,10 +46,9 @@ class PacketEngine:
     def analyze(self, path: str) -> None:
         self._reset_state()
 
-        packets = self.read_packets(path)
+        packets = self.read_packets(path) # Packet | PacketStream
                 
         for packet in packets:
-           
             ctx = PacketContext(packet, len(packet), float(packet.time))
             
             self.total_pkt_count += 1
@@ -55,8 +56,8 @@ class PacketEngine:
             
             for analyzer in self.analyzers:
                 analyzer.process(ctx)
-            
-        print(f"ANALYZE TERMINATED, TYPE: {type(self.pkt)}")
+                
+        self._has_results = True
 
     def _reset_state(self):
         self.total_pkt_count = 0
@@ -68,9 +69,16 @@ class PacketEngine:
     
     def retrieve_summary(self):
         for analyzer in self.analyzers:
-            analyzer.summarize()
-        
+            # could probably lamdba this
+            s = analyzer.summarize()
+    
+    
+    def has_results(self) -> bool:
+        return self._has_results
 
+    @property
+    def current_mode(self) -> str:
+        return self.mode
 
 if __name__ == "__main__":
     pass

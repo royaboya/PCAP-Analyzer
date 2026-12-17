@@ -1,5 +1,5 @@
-
-def run_server(file:str, engine):
+# fix parameters
+def run_server(file:str=None, engine=None):
     print("[web] STARTING SERVER")
 
     if file is None:

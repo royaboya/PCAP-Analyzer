@@ -1,6 +1,5 @@
 from scapy.packet import Packet
 
-
 class PacketContext:
     """Lightweight packet context object to hold original packet & basic metadata"""
 
