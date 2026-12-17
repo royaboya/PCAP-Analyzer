@@ -80,6 +80,9 @@ def run_cli_interactive(engine: PacketEngine) -> None:
 
     while True:
         print("[cli] INTERACTIVE PROGRAM RUNNING")
+        
+        # SHOW ANALYZE RESULTS
+        # PASSING IN PATH UPON EXECUTION SHOULD SHOW RESULTS
         break
     
     

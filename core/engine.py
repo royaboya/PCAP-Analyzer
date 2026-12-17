@@ -1,13 +1,15 @@
-from scapy.all import rdpcap
-from scapy.all import PacketList
+
+from collections.abc import Iterator
+from datetime import datetime
 from pathlib import Path
 
-from core.reader import get_pcap_size, import_pcap_mem, stream_pcap
-from core.packetcontext import PacketContext
+from scapy.all import PacketList, rdpcap
+from scapy.packet import Packet
+
 from analyzers.base import BaseAnalyzer
 from core.constants import DEFAULT_MAX_MEM_SIZE
-from datetime import datetime
-
+from core.packetcontext import PacketContext
+from core.reader import get_pcap_size, import_pcap_mem, stream_pcap
 
 class PacketEngine:
     def __init__(self, analyzers, mode):
@@ -49,7 +51,7 @@ class PacketEngine:
     def analyze(self, path: str) -> None:
         self._reset_state()
 
-        packets = self.read_packets(path) # Packet | PacketStream
+        packets: PacketList | Iterator[Packet] = self.read_packets(path)
                 
         for packet in packets:
             ctx = PacketContext(packet, len(packet), float(packet.time))
