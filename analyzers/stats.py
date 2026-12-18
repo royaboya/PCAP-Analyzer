@@ -15,4 +15,4 @@ class StatsAnalyzer(BaseAnalyzer):
         pass
 
     def summarize(self) -> dict:
-        pass
+        return "NONE"

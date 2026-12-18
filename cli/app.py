@@ -101,7 +101,9 @@ def run_cli_interactive(engine: PacketEngine) -> None:
 
     while True:
         print("[cli] INTERACTIVE PROGRAM RUNNING")
-
-        # TODO: Display analysis results.
-        # TODO: Handle user commands.
+        # TODO: get engine summary, display
+         
+         
+         
+        # TODO: Handle interactive user commands.
         break

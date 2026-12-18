@@ -16,4 +16,4 @@ class FlowAnalyzer(BaseAnalyzer):
     
     def summarize(self):
         # probably would want dict for a standard format as opposed to other types & strings
-        pass
+        return "NONE"

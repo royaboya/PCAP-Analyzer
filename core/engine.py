@@ -75,11 +75,13 @@ class PacketEngine:
             analyzer.reset()
         
     
-    def retrieve_summary(self):
-        for analyzer in self.analyzers:
-            # could probably lamdba this
-            s = analyzer.summarize()
-    
+    def retrieve_summary(self) -> dict:
+        """Collect and return summaries from all analyzers."""
+        return {
+            analyzer.name: analyzer.summarize()
+            for analyzer in self.analyzers
+        }
+        
     
     def has_results(self) -> bool:
         return self._has_results
