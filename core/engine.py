@@ -23,7 +23,7 @@ class PacketEngine:
         self.pkt = None
         self._has_results : bool = False
 
-        self._path = ""
+        # todo: determine if default should be None
         self._curr_active_path = ""
         
         self.total_pkt_count : int = 0
@@ -51,6 +51,7 @@ class PacketEngine:
     def analyze(self, path: str) -> None:
         self._reset_state()
 
+        # read packets throws exception if invalid path
         packets: PacketList | Iterator[Packet] = self.read_packets(path)
                 
         for packet in packets:
@@ -65,7 +66,7 @@ class PacketEngine:
         # set fields once we have confirmed that we have analyzed the path
         self._curr_active_path = path
         self._has_results = True
-
+       
     def _reset_state(self):
         self.total_pkt_count = 0
         self.total_bytes = 0
@@ -90,11 +91,6 @@ class PacketEngine:
     @property
     def current_active_path(self) -> str:
         return self._curr_active_path
-    
-    @property
-    def current_path(self) -> str:
-        return self._path
-    
 
 if __name__ == "__main__":
     pass

@@ -23,6 +23,15 @@ def build_parser():
         prog="main.py",
         description="Packet analysis tool",
     )
+    
+    parser.add_argument(
+    "--mode",
+    choices=["auto", "mem", "stream"],
+    default="auto",
+    help="Packet reading mode (default: auto)",
+    )
+    
+    
     subparsers = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
 
     # python3 main.py interactive [file] [--web]
@@ -34,12 +43,6 @@ def build_parser():
         "--web", action="store_true", help="also run the web summary in the background"
     )
 
-    p.add_argument(
-        "--mode",
-        choices=["auto", "mem", "stream"],
-        default="auto",
-        help="Packet reading mode; default is auto",
-    )
 
     # python3 main.py analyze/cli [file] [--web]
     p = subparsers.add_parser(
@@ -69,6 +72,7 @@ def build_parser():
 def main():
     args = build_parser().parse_args()
 
+    print(f"mode: {args.mode}")
     packet_engine = PacketEngine(
         ([FlowAnalyzer(), ProtocolAnalyzer(), StatsAnalyzer()]), args.mode
     )
@@ -84,7 +88,7 @@ def main():
     if args.command == "web":
         from web.app import run_server
 
-        run_server(packet_engine=packet_engine)
+        run_server(engine=packet_engine)
 
     # cli/analyze
     elif args.command == "analyze":

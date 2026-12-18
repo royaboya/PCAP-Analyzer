@@ -66,8 +66,9 @@ def prompt_file(active_path: str | None = None) -> str:
 
 def ensure_results(engine: PacketEngine) -> None:
     """Analyze a packet capture, prompting again on invalid paths."""
-    path = engine.current_path
-
+    
+    path = engine.current_active_path
+    
     while True:
         if path is None:
             path = prompt_file(engine.current_active_path)
