@@ -5,8 +5,9 @@ class StatsAnalyzer(BaseAnalyzer):
     def __init__(self):
         pass
 
+    @property
     def name(self) -> str:
-        pass
+        return "stats"
 
     def process(self, packet) -> None:
         pass
@@ -15,4 +16,4 @@ class StatsAnalyzer(BaseAnalyzer):
         pass
 
     def summarize(self) -> dict:
-        return "NONE"
+        return {}

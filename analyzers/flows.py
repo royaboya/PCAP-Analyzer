@@ -5,8 +5,9 @@ class FlowAnalyzer(BaseAnalyzer):
     def __init__(self):
         self.flow = "" # idk yet
     
+    @property
     def name(self) -> str:
-        pass
+        return "flow"
     
     def process(self, packet):
         pass
@@ -16,4 +17,4 @@ class FlowAnalyzer(BaseAnalyzer):
     
     def summarize(self):
         # probably would want dict for a standard format as opposed to other types & strings
-        return "NONE"
+        return {}
