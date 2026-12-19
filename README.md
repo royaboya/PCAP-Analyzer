@@ -17,3 +17,7 @@ PCAP Analyzer (Packetscope)
 
 # original test cmd
 python3.10.exe .\main.py interactive ./example_pcaps/http_witp_jpegs.cap
+
+
+# stretch goals
+1. autocomplete tabbing in CLI

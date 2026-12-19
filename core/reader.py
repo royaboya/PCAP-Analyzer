@@ -31,6 +31,10 @@ def import_pcap_mem(path: str) -> PacketList:
 
 def validate_pcap_path(path: str) -> Path:
     """Checks if packet capture exists, returns path if it does"""
+    
+    if not path.strip():
+        raise ValueError("Path cannot be empty.")
+    
     p = Path(path)
 
     if not p.exists():

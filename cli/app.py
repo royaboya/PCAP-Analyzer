@@ -65,6 +65,7 @@ def ensure_results(engine: PacketEngine) -> None:
 def run_analyze(engine: PacketEngine) -> None:
     """Run the non-interactive CLI."""
     ensure_results(engine)
+    display_results(engine.retrieve_summary())
 
     print("[cli] non interactive")
     # TODO: Retrieve and display analysis results.

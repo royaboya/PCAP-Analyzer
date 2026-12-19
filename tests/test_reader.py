@@ -14,6 +14,18 @@ def test_validate_pcap_path() -> None:
 
     print("[PASS] test_validate_pcap_path")
 
+def test_validate_empty_path() -> None:
+    """Verify that an empty path raises a ValueError."""
+    try:
+        validate_pcap_path("")
+    except ValueError:
+        print("[PASS] test_validate_empty_path")
+    else:
+        raise AssertionError("Expected ValueError for an empty path")
+
+
+
 # python -m tests.test_reader
 if __name__ == "__main__":
     test_validate_pcap_path()
+    test_validate_empty_path()
